@@ -1,4 +1,4 @@
-[gd_scene load_steps=42 format=4 uid="uid://dv2tg8vtkxq6o"]
+[gd_scene load_steps=41 format=4 uid="uid://dv2tg8vtkxq6o"]
 
 [ext_resource type="Texture2D" uid="uid://cg6u2cuywlfb6" path="res://tilesets/TX Tileset Grass.png" id="1_m1t6g"]
 [ext_resource type="Texture2D" uid="uid://oygwa0isagbs" path="res://tilesets/TX Props.png" id="2_erork"]
@@ -13,7 +13,6 @@
 [ext_resource type="Texture2D" uid="uid://1k42rieiv10k" path="res://tilesets/brasiers.png" id="9_sqoi8"]
 [ext_resource type="Texture2D" uid="uid://de3nh8xswisrk" path="res://tilesets/fenetre.png" id="10_2ekxh"]
 [ext_resource type="PackedScene" uid="uid://caroa123hbr5m" path="res://scenes/player.tscn" id="13_ms70r"]
-[ext_resource type="PackedScene" uid="uid://cv1skec8bde23" path="res://scenes/skeleton.tscn" id="14_dnfk8"]
 [ext_resource type="PackedScene" uid="uid://bvn5q8r7mxp1h" path="res://scenes/portal_template.tscn" id="16_eb68q"]
 [ext_resource type="PackedScene" uid="uid://cnp8yh3xqw5k1" path="res://scenes/item_pickup.tscn" id="16_tfcj5"]
 [ext_resource type="Resource" uid="uid://bw316jyy050ld" path="res://Ressources/items/potion_vie.tres" id="17_brcjc"]
@@ -1367,9 +1366,6 @@ tile_set = SubResource("TileSet_eb68q")
 
 [node name="Player" parent="." instance=ExtResource("13_ms70r")]
 position = Vector2(592, 119)
-
-[node name="Skeleton" parent="." instance=ExtResource("14_dnfk8")]
-position = Vector2(316, 389)
 
 [node name="Portal" parent="." instance=ExtResource("16_eb68q")]
 z_index = 1

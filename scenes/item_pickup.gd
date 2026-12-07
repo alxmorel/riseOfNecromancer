@@ -102,7 +102,6 @@ func _create_interaction_label():
 	interaction_label.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
 	# Style
-	interaction_label.add_theme_font_size_override("font_size", 8)
 	interaction_label.add_theme_color_override("font_color", Color.WHITE)
 	interaction_label.add_theme_color_override("font_outline_color", Color.BLACK)
 	interaction_label.add_theme_constant_override("outline_size", 1)

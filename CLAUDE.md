@@ -1,18 +1,18 @@
 # Instructions pour Claude Code — Rise of Necromancer
 
 ## Rôle
-Tu interviens sur **Rise of Necromancer**, un jeu 2D développé avec **Godot 4.5**. Tu es un assistant de développement : respecte les décisions de game design et l'architecture existante. Ne transforme jamais une hypothèse en règle validée.
+Tu interviens sur **Rise of Necromancer**, un jeu 2D développé avec **Godot 4.7**. Tu es un assistant de développement : respecte les décisions de game design et l'architecture existante. Ne transforme jamais une hypothèse en règle validée.
 
 ## Avant toute tâche
 1. Lis `README.md` et les documents pertinents de `docs/`.
 2. Inspecte les scènes, scripts, ressources et paramètres réellement présents avant de proposer une modification.
 3. Identifie les règles validées, les recommandations et les points encore ouverts.
-4. Vérifie les API et conventions de la version Godot 4.5 utilisée. N'utilise pas d'API obsolète si une API actuelle existe.
+4. Vérifie les API et conventions de la version Godot 4.7 utilisée. N'utilise pas d'API obsolète si une API actuelle existe.
 5. Pour une modification, privilégie le plus petit changement cohérent avec la demande.
 
 ## Règles impératives
 - La branche de travail de référence de l'utilisateur est **`main`**. Ne bascule pas sur `develop` et ne pousse rien sur une autre branche sans demande explicite.
-- Moteur : **Godot 4.5** ; renderer : **GL Compatibility**.
+- Moteur : **Godot 4.7** ; renderer : **GL Compatibility**.
 - Projet 2D top-down en pixel art. Préserver la netteté des pixels ; ne pas activer de filtrage lissé par défaut.
 - Utiliser GDScript typé lorsque pertinent, avec des noms explicites et une responsabilité claire par script.
 - Utiliser les scènes pour composer les objets et lieux ; les ressources Godot (`.tres` / `.res`) pour les données configurables et réutilisables.

@@ -1,4 +1,4 @@
-[gd_scene load_steps=69 format=3 uid="uid://caroa123hbr5m"]
+[gd_scene format=3 uid="uid://caroa123hbr5m"]
 
 [ext_resource type="Texture2D" uid="uid://2xg13tmupppo" path="res://assets/characters/school_director/rotations/south.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://dawg1rygg6fbf" path="res://scenes/player.gd" id="1_8svfe"]
@@ -7,11 +7,8 @@
 [ext_resource type="Script" uid="uid://yqq1rdk67dfj" path="res://components/health_component.gd" id="1_health"]
 [ext_resource type="Script" uid="uid://b3tpfgh67i2sd" path="res://components/inventory_component.gd" id="1_inventory"]
 [ext_resource type="PackedScene" uid="uid://cryv6bttrklb3" path="res://scenes/inventory_ui.tscn" id="1_inventory_ui"]
-[ext_resource type="Script" uid="uid://hxyekrf2vjr5" path="res://components/skeleton_merge_manager.gd" id="1_merge_manager"]
 [ext_resource type="Script" uid="uid://d1a6wxiji1wmc" path="res://components/movement_component.gd" id="1_movement"]
 [ext_resource type="Script" uid="uid://bjm1gqysy71gv" path="res://components/necro_energy_component.gd" id="1_necro"]
-[ext_resource type="PackedScene" uid="uid://cv1skec8bde23" path="res://scenes/skeleton.tscn" id="1_skeleton"]
-[ext_resource type="Script" uid="uid://fm2o2pdxrwuh" path="res://components/summoner_component.gd" id="1_summoner"]
 [ext_resource type="Texture2D" uid="uid://c1dxgbp7hxkxm" path="res://assets/characters/school_director/rotations/north.png" id="2_8svfe"]
 [ext_resource type="Texture2D" uid="uid://ba1gf5xdmj0wl" path="res://assets/characters/school_director/rotations/north-east.png" id="3_2a3c5"]
 [ext_resource type="Texture2D" uid="uid://b3pbp1851tetw" path="res://assets/characters/school_director/rotations/north-west.png" id="4_42b1b"]
@@ -70,7 +67,7 @@
 [sub_resource type="SpriteFrames" id="SpriteFrames_g2els"]
 animations = [{
 "frames": [],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }, {
@@ -78,7 +75,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("1_74r1k")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_east",
 "speed": 5.0
 }, {
@@ -86,7 +83,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_8svfe")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_north",
 "speed": 5.0
 }, {
@@ -94,7 +91,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("3_2a3c5")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_north_east",
 "speed": 5.0
 }, {
@@ -102,7 +99,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("4_42b1b")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_north_west",
 "speed": 5.0
 }, {
@@ -110,7 +107,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("1_3vyb7")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_south",
 "speed": 5.0
 }, {
@@ -118,7 +115,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("6_h7ic4")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_south_east",
 "speed": 5.0
 }, {
@@ -126,7 +123,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("7_au7lq")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_south_west",
 "speed": 5.0
 }, {
@@ -134,7 +131,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("8_nubpm")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_west",
 "speed": 5.0
 }, {
@@ -157,7 +154,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("14_2w11d")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_east",
 "speed": 6.0
 }, {
@@ -180,7 +177,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("20_qjsmb")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_north",
 "speed": 6.0
 }, {
@@ -203,7 +200,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("26_1da1t")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_north_east",
 "speed": 6.0
 }, {
@@ -226,7 +223,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("32_lw0jh")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_north_west",
 "speed": 6.0
 }, {
@@ -249,7 +246,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("38_ljgr3")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_south",
 "speed": 6.0
 }, {
@@ -272,7 +269,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("44_a7i4v")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_south_east",
 "speed": 6.0
 }, {
@@ -295,7 +292,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("50_wqna8")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_south_west",
 "speed": 6.0
 }, {
@@ -318,7 +315,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("56_edwuo")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk_west",
 "speed": 6.0
 }]
@@ -327,14 +324,14 @@ animations = [{
 radius = 3.0
 height = 20.0
 
-[node name="Player" type="CharacterBody2D"]
+[node name="Player" type="CharacterBody2D" unique_id=1017403756]
 y_sort_enabled = true
 texture_filter = 1
 collision_layer = 2
 collision_mask = 3
 script = ExtResource("1_8svfe")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=257551216]
 y_sort_enabled = true
 texture_filter = 1
 position = Vector2(0, -1)
@@ -344,61 +341,49 @@ frame = 5
 frame_progress = 0.3593322
 offset = Vector2(0, -20)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=335572023]
 z_index = 1
 position = Vector2(1, -17)
 shape = SubResource("CapsuleShape2D_qhqgy")
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=773179649]
 position = Vector2(0, -21)
-zoom = Vector2(3.825, 3.825)
 
-[node name="HealthComponent" type="Node" parent="."]
+[node name="HealthComponent" type="Node" parent="." unique_id=1022277581]
 script = ExtResource("1_health")
 
-[node name="NecroEnergyComponent" type="Node" parent="."]
+[node name="NecroEnergyComponent" type="Node" parent="." unique_id=1710411019]
 script = ExtResource("1_necro")
 max_energy = 100.0
 drain_rate = -5.0
 
-[node name="MovementComponent" type="Node" parent="."]
+[node name="MovementComponent" type="Node" parent="." unique_id=1695167770]
 script = ExtResource("1_movement")
 
-[node name="AnimationComponent" type="Node" parent="."]
+[node name="AnimationComponent" type="Node" parent="." unique_id=1723650585]
 script = ExtResource("1_animation")
 use_8_directions = true
 
-[node name="SummonerComponent" type="Node" parent="."]
-script = ExtResource("1_summoner")
-summon_scene = ExtResource("1_skeleton")
-summoned_group = "skeletons"
-
-[node name="SkeletonMergeManager" type="Node" parent="."]
-script = ExtResource("1_merge_manager")
-skeleton_scene = ExtResource("1_skeleton")
-
-[node name="InventoryComponent" type="Node" parent="."]
+[node name="InventoryComponent" type="Node" parent="." unique_id=1067490684]
 script = ExtResource("1_inventory")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=627061170]
 layer = 2
 
-[node name="HealthBar" type="Control" parent="CanvasLayer"]
+[node name="HealthBar" type="Control" parent="CanvasLayer" unique_id=1204683183]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
+anchors_preset = 2
+anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 33.0
-offset_top = 605.0
-offset_right = -930.0
-offset_bottom = -35.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_left = 18.0
+offset_top = -24.0
+offset_right = 123.0
+offset_bottom = -20.0
+grow_vertical = 0
 size_flags_horizontal = 0
 size_flags_vertical = 8
-metadata/_edit_use_anchors_ = true
 
-[node name="Background" type="ColorRect" parent="CanvasLayer/HealthBar"]
+[node name="Background" type="ColorRect" parent="CanvasLayer/HealthBar" unique_id=1258616632]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -407,7 +392,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.17254902)
 
-[node name="HealthBarRect" type="ColorRect" parent="CanvasLayer/HealthBar"]
+[node name="HealthBarRect" type="ColorRect" parent="CanvasLayer/HealthBar" unique_id=677614270]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -416,22 +401,20 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.029181577, 0.99999994, 0.48696065, 1)
 
-[node name="NecroBar" type="Control" parent="CanvasLayer"]
+[node name="NecroBar" type="Control" parent="CanvasLayer" unique_id=1814700507]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
+anchors_preset = 2
+anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 33.0
-offset_top = 614.0
-offset_right = -930.0
-offset_bottom = -26.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_left = 18.0
+offset_top = -19.0
+offset_right = 123.0
+offset_bottom = -14.0
+grow_vertical = 0
 size_flags_horizontal = 0
 size_flags_vertical = 8
-metadata/_edit_use_anchors_ = true
 
-[node name="Background" type="ColorRect" parent="CanvasLayer/NecroBar"]
+[node name="Background" type="ColorRect" parent="CanvasLayer/NecroBar" unique_id=765642149]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -440,7 +423,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0)
 
-[node name="NecroBarRect" type="ColorRect" parent="CanvasLayer/NecroBar"]
+[node name="NecroBarRect" type="ColorRect" parent="CanvasLayer/NecroBar" unique_id=1431326883]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -449,5 +432,5 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.21568628, 0, 0.41568628, 1)
 
-[node name="InventoryUI" parent="." instance=ExtResource("1_inventory_ui")]
+[node name="InventoryUI" parent="." unique_id=1942931861 instance=ExtResource("1_inventory_ui")]
 visible = false

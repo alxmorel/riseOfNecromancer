@@ -54,20 +54,33 @@ Ce document distingue les décisions explicites des recommandations et des sujet
 - Modification d'effet prévue auprès d'un PNJ/lieu spécialisé contre ressources.
 
 ### Technique
-- Godot 4.5.
+- Godot 4.7 (validé le 2026-12-07 ; remplace la décision initiale Godot 4.5).
 - Renderer GL Compatibility retenu.
 - Branche de référence : `main`.
+
+### Prototype existant
+- Le prototype d'invocations (squelettes invoqués, fusion, formation de suivi) est archivé et retiré du projet actif (validé le 2026-12-07), conformément à l'exclusion des invocations du périmètre initial. Il reste consultable via le tag git local `archive/prototype-invocations`.
+
+### Affichage (validé le 2026-12-07)
+- Résolution interne 640×360.
+- Mode d'étirement `viewport`, mise à l'échelle entière (`scale_mode = integer`), aspect `expand`.
+- Filtrage des textures nearest par défaut au niveau du projet.
+- Zoom caméra entier (1 par défaut).
+- Taille de tuile de référence : 16 px. Les tilesets existants en 32 px (cour extérieure) restent compatibles comme multiples 2×2 ; les nouveaux TileSets et assets de décor utilisent la grille de 16 px.
+- Police d'interface pixel art partout : Pixelify Sans (licence SIL OFL 1.1), sans anticrénelage, 11 px pour le texte courant et 22 px pour les titres, appliquée via le thème projet `res://assets/ui/main_theme.tres`.
+
+### Tests (validé le 2026-12-07)
+- Framework de tests : gdUnit4 (v6.2.3, compatible Godot 4.7), installé dans `addons/gdUnit4`. Tests dans `res://tests`.
 
 ## Recommandations techniques (non bloquantes)
 - GDScript typé.
 - Ressources Godot `.tres` pour les définitions de gameplay.
 - `TileMapLayer` pour les cartes de tuiles.
 - Architecture séparant données, règles de jeu et présentation.
-- Filtrage nearest pour conserver la netteté du pixel art.
 - Ne créer les dossiers et systèmes que lorsqu'ils sont nécessaires.
 
 ## Points à définir
-1. Résolution interne, taille des tilesets et règles exactes de mise à l'échelle.
+1. ~~Résolution interne, taille des tilesets et mise à l'échelle~~ : validées le 2026-12-07, voir « Affichage ».
 2. Mapping final des contrôles clavier/manette.
 3. Formules d'attaque, défense, dégâts, critiques et mitigation.
 4. Valeur de la statistique Chance et formule de critique (chance critique, multiplicateur).

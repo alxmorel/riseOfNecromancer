@@ -1,10 +1,13 @@
 # Architecture technique — Godot
 
 ## État technique connu
-- Godot 4.5.
+- Godot 4.7.
 - Renderer configuré sur GL Compatibility.
+- Affichage : résolution interne 640×360, stretch `viewport`, mise à l'échelle entière, filtrage nearest par défaut (fenêtre de développement 1280×720).
+- Tests : gdUnit4 dans `addons/gdUnit4`, suites dans `res://tests`.
 - Jeu 2D top-down en pixel art.
 - Le fichier `project.godot` de la branche `main` contient déjà une scène principale référencée par UID, un Autoload `Global`, des paramètres de stretch et quelques actions d'input. Toujours inspecter les fichiers réels avant modification.
+- Le code présent provient d'un prototype antérieur à cette documentation (composants dans `components/`, scripts à côté des scènes dans `scenes/`, objets d'inventaire dans `Ressources/`). Sa partie invocations a été archivée (tag `archive/prototype-invocations`). Le reste (déplacement, PV, énergie nécromantique, inventaire, portails, ennemi gobelin, cartes) est conservé en attente de réalignement sur le périmètre validé.
 - Cette documentation propose une architecture cible ; elle ne décrit pas nécessairement le code déjà présent.
 
 ## Principes
@@ -59,10 +62,12 @@ res://
 ## Cartes et pixel art
 - Utiliser `TileMapLayer` pour les couches de tuiles dans Godot 4.x.
 - Garder les collisions et couches de décor organisées et documentées.
-- Utiliser le filtrage nearest pour les textures pixel art.
-- Choisir une résolution interne et une taille de tuile cohérentes avant de produire les assets définitifs.
+- Le filtrage nearest est le réglage par défaut du projet ; ne pas le surcharger en linéaire sur les textures pixel art.
+- Résolution interne 640×360 avec mise à l'échelle entière (×2 en 720p, ×3 en 1080p, ×4 en 1440p, ×6 en 4K). Concevoir l'interface en pixels de cette résolution.
+- Garder un zoom caméra entier pour éviter le scintillement des pixels.
 - Tester l'affichage sur plusieurs tailles de fenêtre pour éviter le flou et les déformations.
-- La résolution interne exacte, la taille des tilesets et la politique de mise à l'échelle restent à décider.
+- Taille de tuile de référence : 16 px. Les tilesets 32 px existants sont tolérés (multiples 2×2). Privilégier des images de décor dont les dimensions sont des multiples de 16 px (plusieurs images actuelles font 612×612, ce qui laisse une colonne partielle inutilisable).
+- Texte : uniquement la police pixel art du thème projet (Pixelify Sans, sans anticrénelage). Tailles autorisées : multiples de 11 px (11 courant, 22 titres). Ne pas ajouter de police vectorielle ni de surcharge de taille hors de ces multiples.
 
 ## Données de gameplay
 Créer des ressources typées pour les définitions relativement stables et éditables (sorts, équipements, ennemis, patterns). Garder les données de sauvegarde séparées des ressources de définition. Les formules d'équilibrage doivent être centralisées/configurables et testables.
@@ -71,6 +76,11 @@ Créer des ressources typées pour les définitions relativement stables et édi
 Le système doit être conçu pour sérialiser l'état du joueur et du monde sans sauvegarder directement des références de nœuds de scène. Utiliser des identifiants stables pour les contenus et une version de schéma pour permettre les évolutions. Le format, les emplacements de sauvegarde, les sauvegardes automatiques et le comportement de retour après défaite restent à spécifier.
 
 ## Tests et validation
+- Framework : gdUnit4. Les suites héritent de `GdUnitTestSuite` et se placent dans `res://tests`, en miroir de l'arborescence testée.
+- Exécution en ligne de commande (sans interface) :
+  `<godot> --headless --path . -s -d res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests --ignoreHeadlessMode`
+  Les rapports sont générés dans `reports/` (ignoré par git).
+- En mode headless, les `InputEvent` ne sont pas transmis : les tests d'entrées/timing doivent tourner avec une fenêtre.
 - Tester les fonctions de calcul indépendamment de l'interface quand c'est possible.
 - Ajouter des tests aux formules de dégâts, timing, budgets d'équipement et progression lorsqu'elles seront définies.
 - Vérifier les scènes et ressources après renommage/déplacement.

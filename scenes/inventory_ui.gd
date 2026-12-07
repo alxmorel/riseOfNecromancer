@@ -11,6 +11,9 @@ signal closed()
 @onready var items_grid: GridContainer = $Panel/VBoxContainer/ScrollContainer/ItemsGrid
 @onready var category_buttons: VBoxContainer = $Panel/Categories
 
+## Dimensions des cases d'objets, adaptées à la résolution interne 640×360
+const ITEM_SLOT_SIZE := Vector2(44, 44)
+
 var inventory: InventoryComponent
 var current_category: Item.ItemType = Item.ItemType.POTION
 
@@ -89,7 +92,7 @@ func _refresh_display():
 func _create_item_slot(item: Item, quantity: int):
 	"""Crée un slot d'item dans la grille"""
 	var slot = PanelContainer.new()
-	slot.custom_minimum_size = Vector2(80, 80)
+	slot.custom_minimum_size = ITEM_SLOT_SIZE
 	
 	var vbox = VBoxContainer.new()
 	slot.add_child(vbox)

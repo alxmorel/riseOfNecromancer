@@ -1,12 +1,12 @@
 # Rise of Necromancer
 
-Projet de jeu vidéo 2D développé avec **Godot 4.5**.
+Projet de jeu vidéo 2D développé avec **Godot 4.7**.
 
 ## État du projet
 Le dépôt contient actuellement une base Godot et une configuration initiale. La documentation de conception et les règles de collaboration avec Claude Code sont en cours de mise en place. La présence d'une mécanique dans la documentation ne signifie pas qu'elle est déjà implémentée.
 
 ## Paramètres techniques connus
-- Moteur : Godot 4.5
+- Moteur : Godot 4.7
 - Renderer : GL Compatibility
 - Type de jeu : 2D, vue top-down, pixel art
 - Branche de référence : `main`

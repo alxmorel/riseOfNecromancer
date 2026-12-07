@@ -8,8 +8,6 @@ extends CharacterBody2D
 @onready var necro_energy: NecroEnergyComponent = $NecroEnergyComponent if has_node("NecroEnergyComponent") else null
 @onready var movement: MovementComponent = $MovementComponent if has_node("MovementComponent") else null
 @onready var animation: AnimationComponent = $AnimationComponent if has_node("AnimationComponent") else null
-@onready var summoner: SummonerComponent = $SummonerComponent if has_node("SummonerComponent") else null
-@onready var merge_manager: SkeletonMergeManager = $SkeletonMergeManager if has_node("SkeletonMergeManager") else null
 @onready var inventory: InventoryComponent = $InventoryComponent if has_node("InventoryComponent") else null
 @onready var inventory_ui: InventoryUI = $InventoryUI if has_node("InventoryUI") else null
 
@@ -19,10 +17,6 @@ extends CharacterBody2D
 
 # Configuration export
 @export var speed: float = 200.0
-@export var skeleton_scene: PackedScene = preload("res://scenes/skeleton.tscn")
-@export var summon_cooldown: float = 1
-@export var summon_energy_cost: float = 40.0 
-@export var merge_energy_cost: float = 50.0 
 
 # État
 enum State { IDLE, WALKING, ATTACKING }
@@ -61,10 +55,6 @@ func _check_components():
 		missing_components.append("MovementComponent")
 	if not animation:
 		missing_components.append("AnimationComponent")
-	if not summoner:
-		missing_components.append("SummonerComponent")
-	if not merge_manager:
-		missing_components.append("SkeletonMergeManager")
 	if not inventory:
 		missing_components.append("InventoryComponent")
 	if not inventory_ui:
@@ -79,18 +69,8 @@ func _setup_components():
 	if movement:
 		movement.speed = speed
 	
-	if summoner:
-		summoner.summon_scene = skeleton_scene
-		summoner.summon_cooldown = summon_cooldown
-		summoner.summoned_group = "skeletons"
-	
 	if animation:
 		animation.use_8_directions = true
-	
-	if merge_manager:
-		merge_manager.skeleton_scene = skeleton_scene
-		merge_manager.merge_multiplier = 2.0
-		merge_manager.sprite_scale_multiplier = 1.5
 
 func _connect_signals():
 	"""Connecte les signaux des composants"""
@@ -101,32 +81,13 @@ func _connect_signals():
 	if necro_energy:
 		necro_energy.energy_changed.connect(_on_necro_energy_changed)
 		necro_energy.energy_consumed.connect(_on_necro_energy_consumed)
-	
-	if summoner:
-		summoner.summon_completed.connect(_on_summon_completed)
-		summoner.summon_failed.connect(_on_summon_failed)
-	
-	if merge_manager:
-		merge_manager.merge_completed.connect(_on_merge_completed)
-		merge_manager.merge_failed.connect(_on_merge_failed)
 
 func _unhandled_input(event):
-	"""Gère les inputs spéciaux (invocation, fusion, inventaire)"""
+	"""Gère les inputs spéciaux (inventaire)"""
 	if event.is_action_pressed("toggle_inventory"):
 		_toggle_inventory()
-	elif event.is_action_pressed("sort1"):
-		_summon_skeleton_in_direction()
-	elif event.is_action_pressed("sort2"):
-		_merge_skeletons()
-	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		if event.pressed:
-			_summon_skeleton_at_mouse()
 
 func _physics_process(delta):
-	# Invocation continue au clic souris
-	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-		_summon_skeleton_at_mouse()
-	
 	# Gestion du mouvement
 	_handle_movement_input(delta)
 	
@@ -173,87 +134,7 @@ func _handle_movement_input(delta):
 		animation.set_state("idle")
 		current_state = State.IDLE
 
-func _summon_skeleton_in_direction():
-	"""Invoque un skeleton dans la direction du joueur"""
-	if not summoner or not animation:
-		return
-	
-	# Vérifier si le sort peut être appliqué (cooldown, etc.)
-	if not summoner.can_summon():
-		return  # En cooldown, ne pas consommer d'énergie
-	
-	# Vérifier et consommer l'énergie UNIQUEMENT si le sort peut être lancé
-	if necro_energy and not necro_energy.can_consume(summon_energy_cost):
-		print("⚡ Pas assez d'énergie pour invoquer (", necro_energy.current_energy, "/", summon_energy_cost, ")")
-		return
-	
-	# Consommer l'énergie
-	if necro_energy:
-		necro_energy.consume_energy(summon_energy_cost)
-	
-	var direction = get_direction_vector()
-	summoner.summon_at_direction(direction)
-
-func _summon_skeleton_at_mouse():
-	"""Invoque un skeleton à la position de la souris"""
-	if not summoner:
-		return
-	
-	# Vérifier si le sort peut être appliqué (cooldown, etc.)
-	if not summoner.can_summon():
-		return  # En cooldown, ne pas consommer d'énergie
-	
-	# Vérifier et consommer l'énergie UNIQUEMENT si le sort peut être lancé
-	if necro_energy and not necro_energy.can_consume(summon_energy_cost):
-		print("⚡ Pas assez d'énergie pour invoquer (", necro_energy.current_energy, "/", summon_energy_cost, ")")
-		return
-	
-	# Consommer l'énergie
-	if necro_energy:
-		necro_energy.consume_energy(summon_energy_cost)
-	
-	var mouse_position = get_global_mouse_position()
-	summoner.summon_at_position(mouse_position)
-
-func _merge_skeletons():
-	"""Fusionne les skeletons par paires de même niveau"""
-	if not merge_manager:
-		print("⚠️ SkeletonMergeManager non trouvé")
-		return
-	
-	# Vérifier s'il y a assez de skeletons AVANT de consommer l'énergie
-	var skeleton_count = _count_valid_skeletons()
-	if skeleton_count < 2:
-		print("⚠️ Pas assez de skeletons pour fusionner (", skeleton_count, "/2)")
-		return  # Ne pas consommer d'énergie
-	
-	# Vérifier et consommer l'énergie UNIQUEMENT si le sort peut être lancé
-	if necro_energy and not necro_energy.can_consume(merge_energy_cost):
-		print("⚡ Pas assez d'énergie pour fusionner (", necro_energy.current_energy, "/", merge_energy_cost, ")")
-		return
-	
-	# Consommer l'énergie
-	if necro_energy:
-		necro_energy.consume_energy(merge_energy_cost)
-	
-	print("🔀 MERGE: Début de la fusion des skeletons")
-	
-	# Déléguer toute la logique de fusion au composant
-	await merge_manager.merge_skeletons("skeletons")
-
-
 # ========== Méthodes utilitaires ==========
-
-func _count_valid_skeletons() -> int:
-	"""Compte le nombre de skeletons valides dans le groupe"""
-	var skeletons = get_tree().get_nodes_in_group("skeletons")
-	var count = 0
-	
-	for skeleton in skeletons:
-		if is_instance_valid(skeleton) and not skeleton.is_queued_for_deletion():
-			count += 1
-	
-	return count
 
 func get_direction_vector() -> Vector2:
 	"""Retourne le vecteur de direction du joueur"""
@@ -299,23 +180,6 @@ func _on_necro_energy_changed(current: float, maximum: float):
 func _on_necro_energy_consumed(amount: float, remaining: float):
 	"""Appelé quand de l'énergie est consommée"""
 	print("⚡ Énergie consommée: -", amount, " (reste: ", remaining, ")")
-
-func _on_summon_completed(summoned_entity: Node):
-	"""Appelé quand une invocation réussit"""
-	pass
-
-func _on_summon_failed(reason: String):
-	"""Appelé quand une invocation échoue"""
-	pass
-
-func _on_merge_completed(merged_count: int):
-	"""Appelé quand une fusion réussit"""
-	if merged_count > 0:
-		print("✅ Fusion de ", merged_count, " paire(s) de skeletons effectuée")
-
-func _on_merge_failed(reason: String):
-	"""Appelé quand une fusion échoue"""
-	print("⚠️ ", reason)
 
 # ========== Gestion de l'inventaire ==========
 
